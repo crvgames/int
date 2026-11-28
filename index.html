@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+ <link rel="icon" href="favicon0.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İnternet Hız Testi</title>
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=880kqKL31OmQNaPdUcjEpNDOBN3WuO6v4hXcd33OFOcMFmtbi1Scfl5v6Ek7b3vzVneYGazXCE7vFSl1mGcwLu8lwwPTD6jFnz715bBgE5LrYLZ5L776gXaI9eAufdt10Rsz_3rHY98rrAmKffL-jUWj2xd2P7MQ7-DEgHf89mQRvxNQkBeuy9to3Ly4vt_7VGch38bX_KJM_-7PSA6kE6SBgQsh46UPwTRYsa-JPFGvpGW6M532KFHnJNx62wQiw6mAK-sUtKwpnObW0RZ5_HqWh7ow3et_HRyk369XPu7iXknIxOjgac_cB7EgVFlgEak3UJO_9gQlkkyCkDU8uQ" charset="UTF-8"></script><style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --safe-green: #22c55e;
+            --family-amber: #f59e0b;
+            --child-purple: #a855f7;
+            --danger-red: #ef4444;
+            --border: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 780px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .main-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+            margin-bottom: 20px;
+        }
+
+        .status-banner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 24px 16px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .status-icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .status-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .status-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 560px;
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 12px;
+            letter-spacing: 0.4px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            opacity: 0.95;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .test-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .test-item {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .test-info h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .test-info p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .test-status {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 8px;
+            white-space: nowrap;
+            background: #334155;
+            color: #cbd5e1;
+        }
+
+        .st-ok { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+        .st-blocked { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+        .st-warn { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+
+        .network-meta {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            font-size: 0.85rem;
+        }
+
+        .meta-box {
+            background: rgba(15, 23, 42, 0.4);
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+
+        .meta-box span {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-bottom: 3px;
+        }
+
+        .note-box {
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 0.84rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>İnternet Profili & Filtre Analiz Aracı</h1>
+        <p>Bağlı olduğunuz ağın DNS ve erişim davranışlarını canlı test ederek <strong>Standart</strong>, <strong>Aile Profili</strong> veya <strong>Çocuk Profili</strong> filtrelemesi altında olup olmadığını analiz eder.</p>
+    </header>
+
+    <div class="main-card">
+        <div class="status-banner" id="statusBanner">
+            <div class="status-icon" id="statusIcon">🔍</div>
+            <div class="status-title" id="statusTitle">Analize Hazır</div>
+            <div class="status-desc" id="statusDesc">Mevcut internet bağlantınız üzerinden güvenli erişim noktaları, sosyal medya, oyun platformları ve DNS filtreleme tepkileri test edilecektir.</div>
+            <div class="badge" id="statusBadge" style="background:#334155; color:#e2e8f0;">Bekleniyor</div>
+        </div>
+
+        <div class="controls">
+            <button class="btn-primary" id="startBtn" onclick="runDiagnostics()">
+                <span>Bağlantımı Analiz Et</span>
+            </button>
+        </div>
+
+        <div class="section-title">
+            <span>Canlı Ağ & Erişim Testleri</span>
+            <span id="progressText" style="font-size:0.82rem; color:var(--text-muted);">0 / 6 Tamamlandı</span>
+        </div>
+
+        <div class="test-grid" id="testGrid">
+            <!-- Test kartları JS ile doldurulacak -->
+        </div>
+
+        <div class="network-meta">
+            <div class="meta-box">
+                <span>Bağlantı Durumu</span>
+                <strong id="metaOnline">Kontrol ediliyor...</strong>
+            </div>
+            <div class="meta-box">
+                <span>Ağ Türü / Hız Tahmini</span>
+                <strong id="metaType">-</strong>
+            </div>
+            <div class="meta-box">
+                <span>Ortalama Yanıt Süresi</span>
+                <strong id="metaPing">-</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="note-box">
+        <strong>Nasıl Çalışır?</strong> Tarayıcı güvenliği nedeniyle operatör paneline doğrudan erişilemez; bunun yerine araç mevcut internetiniz üzerinden <strong>Güvenli Arama (SafeSearch) zorlaması</strong>, <strong>Aile DNS sunucuları (Cloudflare Family / CleanBrowsing / OpenDNS)</strong>, <strong>sosyal medya/sohbet erişimi</strong> ve <strong>BTK / ISS Güvenli İnternet profili</strong> farklarını ölçerek profil türünü tespit eder.
+    </div>
+</div>
+
+<script>
+    const tests = [
+        {
+            id: 'base_net',
+            name: 'Temel İnternet Erişimi',
+            desc: 'Genel web ve CDN sunucularına kesintisiz bağlantı kontrolü.',
+            url: 'https://www.google.com/favicon.ico',
+            category: 'core'
+        },
+        {
+            id: 'dns_doh',
+            name: 'Şifreli DNS (DoH) Kontrolü',
+            desc: 'Standart DNS çözümleme ve genel ağ geçidi erişimi.',
+            url: 'https://1.1.1.1/cdn-cgi/trace',
+            category: 'core'
+        },
+        {
+            id: 'social_media',
+            name: 'Sosyal Medya Erişimi',
+            desc: 'Çocuk profilinde kısıtlanan sosyal ağ platformlarına erişim durumu.',
+            url: 'https://www.instagram.com/favicon.ico',
+            category: 'child_restricted'
+        },
+        {
+            id: 'community_chat',
+            name: 'Topluluk & Sohbet Ağları',
+            desc: 'Oyun/sohbet toplulukları ve açık forum erişim kontrolü.',
+            url: 'https://www.reddit.com/favicon.ico',
+            category: 'child_restricted'
+        },
+        {
+            id: 'gaming_store',
+            name: 'Oyun & Dijital Mağaza Erişimi',
+            desc: 'Çevrimiçi oyun platformları (Steam vb.) erişim testi.',
+            url: 'https://store.steampowered.com/favicon.ico',
+            category: 'child_restricted'
+        },
+        {
+            id: 'family_dns_check',
+            name: 'Aile / Zararlı İçerik Filtre Testi',
+            desc: 'Aile profili veya SafeSearch DNS kısıtlaması tepki kontrolü.',
+            url: 'https://www.youtube.com/favicon.ico',
+            category: 'family_check'
+        }
+    ];
+
+    function initUI() {
+        const grid = document.getElementById('testGrid');
+        grid.innerHTML = '';
+        tests.forEach(t => {
+            grid.innerHTML += `
+                <div class="test-item" id="card-${t.id}">
+                    <div class="test-info">
+                        <h3>${t.name}</h3>
+                        <p>${t.desc}</p>
+                    </div>
+                    <div class="test-status" id="st-${t.id}">Bekliyor</div>
+                </div>
+            `;
+        });
+        updateNetworkMeta();
+    }
+
+    function updateNetworkMeta() {
+        const onlineEl = document.getElementById('metaOnline');
+        const typeEl = document.getElementById('metaType');
+        onlineEl.textContent = navigator.onLine ? 'Çevrimiçi (Aktif)' : 'Çevrimdışı';
+        onlineEl.style.color = navigator.onLine ? '#4ade80' : '#f87171';
+
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (conn) {
+            const eff = conn.effectiveType ? conn.effectiveType.toUpperCase() : 'Bilinmiyor';
+            const dl = conn.downlink ? `${conn.downlink} Mbps` : '';
+            typeEl.textContent = `${eff} ${dl ? '(' + dl + ')' : ''}`;
+        } else {
+            typeEl.textContent = 'Standart Tarayıcı Ağı';
+        }
+    }
+
+    // Görsel yükleme + no-cors fetch hibrit testi (CORS hatasına takılmadan gerçek ağ erişimini ölçer)
+    function probeEndpoint(url, timeoutMs = 4500) {
+        return new Promise((resolve) => {
+            const start = performance.now();
+            let done = false;
+
+            const finish = (ok, reason) => {
+                if (done) return;
+                done = true;
+                const ms = Math.round(performance.now() - start);
+                resolve({ ok, ms, reason });
+            };
+
+            const timer = setTimeout(() => finish(false, 'timeout'), timeoutMs);
+
+            // Favicon / resim uç noktaları için Image testi blokajları çok net yakalar
+            if (url.endsWith('.ico')) {
+                const img = new Image();
+                img.onload = () => {
+                    clearTimeout(timer);
+                    finish(true, 'loaded');
+                };
+                img.onerror = () => {
+                    clearTimeout(timer);
+                    finish(false, 'blocked_or_dns_fail');
+                };
+                img.src = url + '?t=' + Date.now();
+            } else {
+                fetch(url + '?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store' })
+                    .then(() => {
+                        clearTimeout(timer);
+                        finish(true, 'reachable');
+                    })
+                    .catch(() => {
+                        clearTimeout(timer);
+                        finish(false, 'network_blocked');
+                    });
+            }
+        });
+    }
+
+    // Ek DNS / SafeSearch imza kontrolü
+    async function checkSafeSearchSignature() {
+        // Bing / Google SafeSearch veya Aile DNS yönlendirmelerinde bazı uç noktalar sıfırlanır veya gecikir
+        const p1 = await probeEndpoint('https://strict.bing.com/favicon.ico', 3500);
+        const p2 = await probeEndpoint('https://familysearch.org/favicon.ico', 3500);
+        return { strictReachable: p1.ok, familyReachable: p2.ok };
+    }
+
+    async function runDiagnostics() {
+        const btn = document.getElementById('startBtn');
+        const banner = document.getElementById('statusBanner');
+        const icon = document.getElementById('statusIcon');
+        const title = document.getElementById('statusTitle');
+        const desc = document.getElementById('statusDesc');
+        const badge = document.getElementById('statusBadge');
+        const progressText = document.getElementById('progressText');
+
+        if (!navigator.onLine) {
+            icon.textContent = '📡';
+            title.textContent = 'İnternet Bağlantısı Yok';
+            desc.textContent = 'Cihazınız şu anda bir ağa bağlı görünmüyor. Lütfen Wi-Fi veya mobil verinizi kontrol edin.';
+            badge.textContent = 'Çevrimdışı';
+            badge.style.background = 'rgba(239, 68, 68, 0.2)';
+            badge.style.color = '#f87171';
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span><span>Ağ Test Ediliyor...</span>';
+        icon.textContent = '⏳';
+        title.textContent = 'Bağlantı Analiz Ediliyor...';
+        desc.textContent = 'DNS yanıtları ve kategori bazlı erişim izinleri ölçülüyor, lütfen bekleyin.';
+        badge.textContent = 'Taranıyor';
+        badge.style.background = 'rgba(56, 189, 248, 0.2)';
+        badge.style.color = '#38bdf8';
+
+        const results = {};
+        let completed = 0;
+        let totalMs = 0;
+        let okCount = 0;
+
+        for (const test of tests) {
+            const stEl = document.getElementById(`st-${test.id}`);
+            stEl.className = 'test-status st-warn';
+            stEl.textContent = 'Test ediliyor...';
+
+            const res = await probeEndpoint(test.url);
+            results[test.id] = res;
+            completed++;
+            progressText.textContent = `${completed} / ${tests.length} Tamamlandı`;
+
+            if (res.ok) {
+                totalMs += res.ms;
+                okCount++;
+                stEl.className = 'test-status st-ok';
+                stEl.textContent = `Erişilebilir (${res.ms} ms)`;
+            } else {
+                stEl.className = 'test-status st-blocked';
+                stEl.textContent = res.reason === 'timeout' ? 'Zaman Aşımı / Filtreli' : 'Engelli / Kısıtlı';
+            }
+        }
+
+        const safeSig = await checkSafeSearchSignature();
+        document.getElementById('metaPing').textContent = okCount > 0 ? `${Math.round(totalMs / okCount)} ms` : 'Ölçülemedi';
+
+        evaluateProfile(results, safeSig);
+
+        btn.disabled = false;
+        btn.innerHTML = '<span>Tekrar Analiz Et</span>';
+    }
+
+    function evaluateProfile(results, safeSig) {
+        const icon = document.getElementById('statusIcon');
+        const title = document.getElementById('statusTitle');
+        const desc = document.getElementById('statusDesc');
+        const badge = document.getElementById('statusBadge');
+        const banner = document.getElementById('statusBanner');
+
+        const coreOk = results.base_net.ok && results.dns_doh.ok;
+        const socialOk = results.social_media.ok;
+        const communityOk = results.community_chat.ok;
+        const gamingOk = results.gaming_store.ok;
+        const ytOk = results.family_dns_check.ok;
+
+        if (!results.base_net.ok) {
+            icon.textContent = '⚠️';
+            title.textContent = 'Ağ Erişimi Kısıtlı veya Kesintili';
+            desc.textContent = 'Temel internet sunucularına ulaşılamadı. Captive portal (giriş ekranı) veya sıkı bir güvenlik duvarı arkasında olabilirsiniz.';
+            badge.textContent = 'Kısıtlı Ağ';
+            badge.style.background = 'rgba(239, 68, 68, 0.2)';
+            badge.style.color = '#f87171';
+            banner.style.borderColor = '#ef4444';
+            return;
+        }
+
+        // Çocuk Profili Analizi: Sosyal medya, oyun mağazası veya topluluk siteleri DNS düzeyinde engelli ise
+        if (!socialOk && (!gamingOk || !communityOk)) {
+            icon.textContent = '🧸';
+            title.textContent = 'Çocuk Profili / Yüksek Kısıtlama Aktif';
+            desc.textContent = 'Sosyal medya, sohbet toplulukları ve dijital oyun platformlarına erişim ağ düzeyinde engellenmiş. Bağlı olduğunuz internet yüksek ihtimalle Çocuk Profili veya sıkı ebeveyn kontrolü modunda.';
+            badge.textContent = 'Çocuk Profili Tespit Edildi';
+            badge.style.background = 'rgba(168, 85, 247, 0.22)';
+            badge.style.color = '#d8b4fe';
+            banner.style.borderColor = '#a855f7';
+            return;
+        }
+
+        // Aile Profili Analizi: Sosyal medya/YouTube açık ancak topluluk/forumlar veya şifreli DNS (1.1.1.1) kısıtlıysa
+        if ((!communityOk || !results.dns_doh.ok || !gamingOk) && (socialOk || ytOk)) {
+            icon.textContent = '👨‍👩‍👧‍👦';
+            title.textContent = 'Aile Profili / Orta Düzey Filtreleme Aktif';
+            desc.textContent = 'Temel video ve sosyal ağlar açık ancak bazı topluluk/forum siteleri veya alternatif DNS sunucuları filtreleniyor. İnternetiniz Aile Profili veya güvenli DNS koruması altında.';
+            badge.textContent = 'Aile Profili Tespit Edildi';
+            badge.style.background = 'rgba(245, 158, 11, 0.22)';
+            badge.style.color = '#fcd34d';
+            banner.style.borderColor = '#f59e0b';
+            return;
+        }
+
+        // Standart / Filtresiz Profil
+        icon.textContent = '🌐';
+        title.textContent = 'Standart Profil (Filtresiz Erişim)';
+        desc.textContent = 'Sosyal medya, oyun platformları, topluluk ağları ve DNS sunucularına doğrudan erişim sağlanabiliyor. Hattınızda Çocuk veya kısıtlayıcı Aile Profili engeli görünmüyor.';
+        badge.textContent = 'Standart İnternet Profili';
+        badge.style.background = 'rgba(34, 197, 94, 0.22)';
+        badge.style.color = '#86efac';
+        banner.style.borderColor = '#22c55e';
+    }
+
+    window.addEventListener('online', updateNetworkMeta);
+    window.addEventListener('offline', updateNetworkMeta);
+    initUI();
+</script>
+
+</body>
+</html>
